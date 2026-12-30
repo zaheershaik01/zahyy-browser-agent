@@ -1,0 +1,20 @@
+# Render Blueprint: one free Docker web service. Secrets are entered in the Render dashboard, never here.
+services:
+  - type: web
+    name: zahyy
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: LOW_MEMORY # fits the free plan's 512 MB
+        value: "true"
+      - key: DAILY_TASKS_PER_VISITOR
+        value: "40"
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: APP_ACCESS_KEY # optional: leave empty for a public demo
+        sync: false

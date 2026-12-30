@@ -1,0 +1,12 @@
+.env
+.git
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+frontend/dist
+data
+artifacts
+_legacy_node
+.playwright-mcp
+.vscode

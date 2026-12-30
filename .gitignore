@@ -1,0 +1,22 @@
+# Private settings
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Node / frontend build
+node_modules/
+frontend/dist/
+npm-debug.log*
+
+# Runtime data and generated output
+data/
+artifacts/
+.playwright-mcp/
+playwright-mcp-output/
+
+# Old Node/NAUIP version kept locally for reference only
+_legacy_node/
