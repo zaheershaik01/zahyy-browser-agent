@@ -166,3 +166,8 @@ def test_ocr_models_can_be_released():
     ocr._engine = object()
     ocr.release()
     assert ocr._engine is None
+
+
+def test_uptime_monitors_can_check_with_head(client):
+    # UptimeRobot sends HEAD by default; a 405 here shows the site as "down".
+    assert client.head("/api/health").status_code == 200

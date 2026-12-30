@@ -115,7 +115,8 @@ async def guard(request: Request) -> None:
 
 # ---- REST ---------------------------------------------------------------------------
 
-@app.get("/api/health")
+# HEAD too: uptime monitors (e.g. UptimeRobot) check with HEAD requests by default.
+@app.api_route("/api/health", methods=["GET", "HEAD"])
 async def health() -> dict[str, Any]:
     return {"status": "ok", "app": "zahyy", "auth_required": bool(settings.access_key), "max_steps": settings.max_steps}
 
@@ -402,7 +403,7 @@ async def _serve(ws: WebSocket) -> None:
 if settings.frontend_dist.exists():
     app.mount("/assets", StaticFiles(directory=settings.frontend_dist / "assets"), name="assets")
 
-    @app.get("/{path:path}", include_in_schema=False)
+    @app.api_route("/{path:path}", methods=["GET", "HEAD"], include_in_schema=False)
     async def spa(path: str) -> FileResponse:
         candidate = (settings.frontend_dist / path).resolve()
         if path and candidate.is_file() and settings.frontend_dist.resolve() in candidate.parents:
